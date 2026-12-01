@@ -32,9 +32,12 @@ For the pinned dataset, `PART001` returns an expiry of `2028-01-14T14:42:00Z`. A
 ```sh
 python3 select_lot.py "$CRUNCHCO_CSV" PART001 --as-of 2026-12-11
 python3 prepare_inventory.py "$CRUNCHCO_CSV" > inventory.jsonl
+python3 verify_lookup.py "$CRUNCHCO_CSV"
 ```
 
 The first command runs the reference calculation without SCO. The second prepares request bodies locally. Each record keeps its original lot identifier and numeric quantity. Timestamps without an offset are treated as UTC.
+
+With the lookup service running, the third command checks the selected lot ID and UTC expiry for every product and location pair in the original CSV. It also checks the missing-product response and the API's upper date limit. Use `--endpoint` if the lookup server is running on a different port.
 
 The organizer’s 120 inventory rows were loaded into SCO Community Edition 1.7.3 on ARM64. The lookup API agreed with the CSV reference for all 16 parts and returned `null` for an absent part. An out-of-range date returned HTTP 400.
 
