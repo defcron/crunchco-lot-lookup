@@ -37,3 +37,7 @@ python3 prepare_inventory.py "$CRUNCHCO_CSV" > inventory.jsonl
 The first command runs the reference calculation without SCO. The second prepares request bodies locally. Each record keeps its original lot identifier and numeric quantity. Timestamps without an offset are treated as UTC.
 
 The organizer’s 120 inventory rows were loaded into SCO Community Edition 1.7.3 on ARM64. The lookup API agreed with the CSV reference for all 16 parts and returned `null` for an absent part. An out-of-range date returned HTTP 400.
+
+## Support maintenance
+
+GitHub Sponsors supports work on compatibility checks, reproducible examples, and release verification for this project. [Sponsor Jeremy Carter](https://github.com/sponsors/defcron)
